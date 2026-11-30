@@ -8,3 +8,6 @@ node_modules/
 # Local design experiments
 .codex-snapshots/
 .icon-preview/
+
+# Office's temporary lock files
+~$*.docx
