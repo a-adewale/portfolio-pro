@@ -303,12 +303,19 @@
     line-height: 1.35;
 }
 #experience .experience-impact strong { font-size: 1.22rem; }
-#experience .experience-logos { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px; max-width: 175px; }
-#experience .experience-logos img { object-fit: contain; }
-[data-theme="white"] #experience .experience-logos img[alt="Express.js"],
-[data-theme="white"] #experience .experience-logos img[alt="SQL"] { filter: none; }
-#experience .experience-logos img[alt="Express.js"],
-#experience .experience-logos img[alt="SQL"] { filter: invert(1); }
+#experience .experience-tools { gap: 7px; margin-top: 14px; }
+#experience .experience-tools .experience-tech { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px 5px 5px; min-width: 0; color: var(--text); font-size: .69rem; line-height: 1.3; }
+#experience .experience-tech .tech-logo { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; padding: 4px; border: 1px solid #dce2e8; border-radius: 6px; background: #f8fafc; }
+#experience .tech-logo img { display: block; width: 20px; height: 20px; object-fit: contain; filter: none; }
+#experience .senior-impact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#experience .senior-impact > span { border: 1px solid var(--work-line); border-radius: 9px; background: color-mix(in srgb, var(--accent) 5%, var(--work-surface)); overflow-wrap: anywhere; }
+#experience .senior-impact strong { display: block; margin-bottom: 5px; color: var(--accent); }
+#projects .section-heading .project-data-note { margin-top: 15px; padding: 12px 15px; border-left: 2px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--work-surface); color: var(--soft); font-size: .8rem; line-height: 1.6; }
+#projects .project-data-note strong { color: var(--text); }
+#contact .email-cta h2 { max-width: 900px; font-size: clamp(1.5rem, 2.8vw, 2.8rem); line-height: 1.2; letter-spacing: -.035em; }
+
+/* Neutral logo tiles keep monochrome technology marks legible in either theme. */
+#skills .globe-skill:is([data-skill="Express.js"], [data-skill="Flask"], [data-skill="SQL"], [data-skill="SQLite"], [data-skill="Next.js"], [data-skill="GitHub"], [data-skill="UE5"]) img { padding: 4px; border-radius: 6px; background: #f8fafc; filter: none; }
 
 #projects .project-card.hidden,
 #projects .project-card[hidden] { display: none !important; }
@@ -424,6 +431,8 @@
 
 @media (max-width: 560px) {
     #experience .experience-impact { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
+    #experience .senior-impact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    #experience .senior-impact > span { padding-inline: 5px; font-size: .66rem; }
     #experience .experience-impact > span { min-height: 70px; flex-direction: column; }
     #contact .clock-card { min-height: 0; }
     .site-build-footer { padding-inline: 4px; }
