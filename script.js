@@ -513,17 +513,33 @@ function prepareCounter(counter) {
 function animateCounter(counter) {
     const state = counterStates.get(counter);
     if (!state || state.played) return;
+    if (document.hidden) return;
+    const welcome = document.getElementById('welcomeScreen');
+    if (welcome) {
+        const style = getComputedStyle(welcome);
+        const rect = welcome.getBoundingClientRect();
+        if (style.display !== 'none' && style.visibility !== 'hidden' &&
+            Number(style.opacity) > 0 && rect.right > 0 && rect.bottom > 0 &&
+            rect.left < window.innerWidth && rect.top < window.innerHeight) return;
+    }
     state.played = true;
     if (counterMotionPreference.matches) return;
     state.animation = state.reel.animate(
         [{ transform: 'translateY(0)' }, { transform: state.finalTransform }],
-        { duration: 1900, easing: 'cubic-bezier(.2,.65,.3,1)' }
+        { duration: 2400, easing: 'cubic-bezier(.2,.65,.3,1)' }
     );
 }
 
 const counterObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) animateCounter(entry.target);
+        else {
+            const state = counterStates.get(entry.target);
+            if (state) {
+                state.animation?.cancel();
+                state.played = false;
+            }
+        }
     });
 }, { threshold: 0.2 });
 
@@ -540,6 +556,20 @@ function resetMetricCounters() {
 }
 
 resetMetricCounters();
+// Desktop metrics can intersect behind the welcome overlay. Start after it leaves.
+if (welcomeScreen?.isConnected) {
+    const welcomeExitObserver = new MutationObserver(() => {
+        if (!welcomeScreen.isConnected) {
+            welcomeExitObserver.disconnect();
+            resetMetricCounters();
+        }
+    });
+    welcomeExitObserver.observe(welcomeScreen.parentNode, { childList: true });
+}
+window.addEventListener('load', resetMetricCounters);
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) resetMetricCounters();
+});
 window.addEventListener('pageshow', event => {
     if (event.persisted) resetMetricCounters();
 });
