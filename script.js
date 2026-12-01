@@ -471,47 +471,83 @@ document.addEventListener('keydown', event => {
 });
 
 
-const metricCounters = document.querySelectorAll('.counter');
+// Compositor-driven number reels replay on new loads and browser-history returns.
+const metricCounters = [...document.querySelectorAll('.counter')];
+const counterMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const counterStates = new Map();
 
-function formatCounterValue(value, counter) {
-    const decimals = Number(counter.dataset.decimals || 0);
+function prepareCounter(counter) {
+    const target = Number(counter.dataset.target || 0);
     const prefix = counter.dataset.prefix || '';
     const suffix = counter.dataset.suffix || '';
-    const formatted = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toLocaleString('en-GB');
+    const finalText = prefix + target.toLocaleString('en-GB') + suffix;
+    counterStates.get(counter)?.animation?.cancel();
+    counter.replaceChildren();
+    counter.setAttribute('aria-label', finalText);
+    const viewport = document.createElement('span');
+    viewport.className = 'counter-window';
+    viewport.setAttribute('aria-hidden', 'true');
+    const reel = document.createElement('span');
+    reel.className = 'counter-reel';
+    for (let value = 0; value <= target; value += 1) {
+        const step = document.createElement('span');
+        step.className = 'counter-step';
+        step.textContent = value.toLocaleString('en-GB');
+        reel.append(step);
+    }
+    viewport.append(reel);
+    const leading = document.createElement('span');
+    leading.textContent = prefix;
+    leading.setAttribute('aria-hidden', 'true');
+    const trailing = document.createElement('span');
+    trailing.textContent = suffix;
+    trailing.setAttribute('aria-hidden', 'true');
+    counter.append(leading, viewport, trailing);
+    // Reserve the final width so surrounding cards do not shift while counting.
+    viewport.style.width = Math.max(...[...reel.children].map(step => step.scrollWidth)) + 'px';
+    const finalTransform = 'translateY(-' + (target * 1.15) + 'em)';
+    reel.style.transform = finalTransform;
+    counterStates.set(counter, { reel, finalTransform, played: false, animation: null });
+}
 
-    return prefix + formatted + suffix;
+function animateCounter(counter) {
+    const state = counterStates.get(counter);
+    if (!state || state.played) return;
+    state.played = true;
+    if (counterMotionPreference.matches) return;
+    state.animation = state.reel.animate(
+        [{ transform: 'translateY(0)' }, { transform: state.finalTransform }],
+        { duration: 1900, easing: 'cubic-bezier(.2,.65,.3,1)' }
+    );
 }
 
 const counterObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        if (!entry.isIntersecting || entry.target.dataset.done) return;
-
-        const counter = entry.target;
-        const target = Number(counter.dataset.target || 0);
-        const duration = 1500;
-        const startTime = performance.now();
-
-        counter.dataset.done = 'true';
-
-        function animateCounter(now) {
-            const progress = Math.min((now - startTime) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = target * eased;
-
-            counter.textContent = formatCounterValue(current, counter);
-
-            if (progress < 1) {
-                requestAnimationFrame(animateCounter);
-            } else {
-                counter.textContent = formatCounterValue(target, counter);
-            }
-        }
-
-        requestAnimationFrame(animateCounter);
+        if (entry.isIntersecting) animateCounter(entry.target);
     });
-}, { threshold: 0.45 });
+}, { threshold: 0.2 });
 
-metricCounters.forEach(counter => counterObserver.observe(counter));
+function resetMetricCounters() {
+    counterObserver.disconnect();
+    metricCounters.forEach(counter => {
+        prepareCounter(counter);
+        counterObserver.observe(counter);
+        const rect = counter.getBoundingClientRect();
+        if (rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight) {
+            animateCounter(counter);
+        }
+    });
+}
+
+resetMetricCounters();
+window.addEventListener('pageshow', event => {
+    if (event.persisted) resetMetricCounters();
+});
+counterMotionPreference.addEventListener('change', () => {
+    if (counterMotionPreference.matches) {
+        counterStates.forEach(state => state.animation?.cancel());
+    }
+});
 
 
 const themeToggle = document.getElementById('themeToggle');

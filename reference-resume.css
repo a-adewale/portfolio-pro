@@ -267,6 +267,7 @@
 #skills .globe-skill.is-front { text-shadow: 0 1px 8px var(--panel); }
 
 .sidebar-footer .resume-download {
+    position: relative;
     flex: 0 0 auto;
     width: 44px;
     height: 44px;
@@ -277,12 +278,21 @@
     place-items: center;
 }
 .sidebar-footer .resume-download .resume-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 22px;
     height: 22px;
     margin: 0;
     padding: 0;
     object-fit: contain;
 }
+
+.metric-card .counter { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.counter .counter-window { display: inline-block; height: 1.15em; overflow: hidden; vertical-align: bottom; }
+.counter .counter-reel { display: flex; flex-direction: column; }
+.counter .counter-step { display: block; flex: 0 0 1.15em; height: 1.15em; line-height: 1.15; }
 
 /* Metrics use the full width of each experience card. */
 #experience .experience-impact {
