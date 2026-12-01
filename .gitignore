@@ -1,7 +1,7 @@
 ﻿# Local settings and dependencies
 .env
 .env.*
-!.env.example
+.env.example
 node_modules/
 .vercel/
 
