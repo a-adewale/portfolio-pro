@@ -3,8 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adewale ADEOGUN | Software Engineer</title>
-    <meta name="description" content="Adewale Adeogun is a software engineer building backend APIs, production automation, data workflows, and responsive web interfaces.">
+    <title>Adewale Adeogun - Senior AI &amp; Software Engineer</title>
+    <meta name="description" content="Customer-facing AI and software engineer focused on forward deployed engineering, enterprise integrations, solutions architecture and fintech.">
+    <link rel="canonical" href="https://adewaleadeogun.is-a.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://adewaleadeogun.is-a.dev/">
+    <meta property="og:title" content="Adewale Adeogun - Senior AI &amp; Software Engineer">
+    <meta property="og:description" content="Customer-facing AI and software engineer focused on forward deployed engineering, enterprise integrations, solutions architecture and fintech.">
+    <meta property="og:image" content="https://adewaleadeogun.is-a.dev/images/portfolio-social.png">
+    <meta property="og:image:alt" content="Adewale Adeogun, Senior AI and Software Engineer">
     <link rel="icon" type="image/svg+xml" href="images/dev-favicon.svg">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="play-console-fixes.css">
@@ -12,22 +19,10 @@
     <link rel="stylesheet" href="portfolio-polish.css">
     <link rel="stylesheet" href="resume-sections.css">
     <link rel="stylesheet" href="reference-resume.css">
+    <link rel="stylesheet" href="fde-portfolio.css">
 </head>
 <body>
     <a href="#intro" class="mobile-brand"><span>Adewale</span><strong>ADEOGUN</strong></a>
-    <div class="welcome-screen" id="welcomeScreen">
-        <div class="welcome-inner matrix-welcome">
-            <div class="matrix-terminal" id="matrixTerminal">
-                <div class="build-lab-stage" id="buildLabStage">
-                    <span class="welcome-kicker">Portfolio boot sequence</span>
-                    <h1><span id="matrixFinal"></span><span class="typing-caret"></span></h1>
-                    <p class="welcome-roll">learn → test → break → fix → repeat</p>
-                    <button class="enter-site" id="enterSite" type="button">Enter portfolio</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="grain"></div>
     <div class="ambient ambient-one"></div>
     <div class="ambient ambient-two"></div>
@@ -64,7 +59,7 @@
         <div id="google_translate_element" aria-hidden="true"></div>
     </div>
 
-    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation">
+    <button class="mobile-menu-button" id="mobileMenuButton" aria-expanded="false" aria-controls="sidebar" type="button" aria-label="Open navigation">
         <img class="hamburger-icon hamburger-icon-dark" src="images/hamburger-dark-mode.png" alt="" aria-hidden="true">
         <img class="hamburger-icon hamburger-icon-light" src="images/hamburger-light-mode.png" alt="" aria-hidden="true">
     </button>
@@ -74,22 +69,23 @@
             <a href="#intro" class="logo-mark" aria-label="Go to intro">
                 <span class="dev-emoji">👨🏾‍💻</span>
             </a>
-            <p class="availability"><span data-i18n="available">Available for automation, engineering, and product builds</span></p>
-            <h1>Adewale ADEOGUN</h1>
-            <h2><span data-i18n="role">Software Engineer · Backend APIs · Automation</span></h2>
+            <p class="availability"><span data-i18n="available">Open to Forward Deployed Engineering, AI Engineering and Senior Software Engineering opportunities.</span></p>
+            <div class="identity-name">Adewale<br>ADEOGUN</div>
+            <div class="identity-role"><span data-i18n="role">Senior AI &amp; Software Engineer</span></div>
+            <p class="specialisation">Forward Deployed Engineering / Solutions Architecture</p>
             <p>
-                <span data-i18n="introSidebar">I build production software across healthcare and energy, from backend integrations and data processing to reliable automation and responsive interfaces.</span>
+                <span data-i18n="introSidebar">I partner with businesses to solve complex operational problems through AI, scalable software and enterprise integrations, owning delivery from discovery to production.</span>
             </p>
         </div>
 
         <nav class="side-nav" aria-label="Portfolio sections">
-            <a href="#intro" class="active"><span class="nav-line"></span><span class="nav-label">Intro</span></a>
-            <a href="#play"><span class="nav-line"></span><span class="nav-label">Play</span></a>
-            <a href="#skills"><span class="nav-line"></span><span class="nav-label">Stack</span></a>
-            <a href="#about"><span class="nav-line"></span><span class="nav-label">About</span></a>
-            <a href="#experience"><span class="nav-line"></span><span class="nav-label">Experience</span></a>
-            <a href="#projects"><span class="nav-line"></span><span class="nav-label">Projects</span></a>
-            <a href="#contact"><span class="nav-line"></span><span class="nav-label">Contact</span></a>
+            <a href="#intro" class="active" aria-current="location"><span class="nav-line" aria-hidden="true"></span><span class="nav-label">Overview</span></a>
+            <a href="#about"><span class="nav-line" aria-hidden="true"></span><span class="nav-label">How I Work</span></a>
+            <a href="#projects"><span class="nav-line" aria-hidden="true"></span><span class="nav-label">Case Studies</span></a>
+            <a href="#experience"><span class="nav-line" aria-hidden="true"></span><span class="nav-label">Experience</span></a>
+            <a href="#skills"><span class="nav-line" aria-hidden="true"></span><span class="nav-label">Technical Stack</span></a>
+            <a href="#play"><span class="nav-line" aria-hidden="true"></span><span class="nav-label">Engineering Lab</span></a>
+            <a href="#contact"><span class="nav-line" aria-hidden="true"></span><span class="nav-label">Contact</span></a>
         </nav>
 
         <div class="sidebar-footer">
@@ -109,7 +105,7 @@
                     <path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.5 8.2h4.1V24H.5V8.2Zm7.2 0h3.9v2.2h.1c.5-1 1.9-2.6 4.1-2.6 4.4 0 5.2 2.9 5.2 6.7V24h-4.1v-8.4c0-2 0-4.6-2.8-4.6s-3.2 2.2-3.2 4.4V24H7.7V8.2Z"></path>
                 </svg>
             </a>
-            <a class="social-icon orbit-icon resume-download" href="Adewale_Adeogun_Software_Engineer.pdf" download="Adewale_Adeogun_Software_Engineer.pdf" type="application/pdf" aria-label="Download Adewale Adeogun's resume" title="Download resume">
+            <a class="social-icon orbit-icon resume-download" href="Adewale_Adeogun_Sr_Software_Engineer.pdf" download="Adewale_Adeogun_Sr_Software_Engineer.pdf" type="application/pdf" aria-label="Download Adewale Adeogun's CV" title="Download CV">
                 <img class="resume-icon resume-icon-dark" src="images/resume-download-dark.png" alt="" aria-hidden="true">
                 <img class="resume-icon resume-icon-light" src="images/resume-download-light.png" alt="" aria-hidden="true">
             </a>
@@ -118,59 +114,407 @@
 
     <main class="page-shell">
         <section class="hero-section section" id="intro">
-            <p class="eyebrow"><span data-i18n="heroEyebrow">Software engineering / backend / automation</span></p>
-            <h2>
-                <span data-i18n="heroTitle">I turn complex workflows into dependable software.</span>
-            </h2>
+            <p class="eyebrow"><span data-i18n="heroEyebrow">AI ENGINEERING / FORWARD DEPLOYED ENGINEERING</span></p>
+            <h1>
+                <span data-i18n="heroTitle">I turn complex business problems into production-ready AI and software solutions.</span>
+            </h1>
             <p class="lead">
-                <span data-i18n="heroLead">Software engineer with experience delivering backend integrations, data processing, web interfaces, and intelligent automation for healthcare, energy, and enterprise operations.</span>
+                <span data-i18n="heroLead">I work directly with customers and engineering teams to understand their challenges, architect solutions, build intelligent applications and deploy reliable systems that deliver measurable business outcomes.</span>
             </p>
 
             <div class="hero-actions">
-                <a href="#projects" class="primary-action"><span data-i18n="viewBuilds">View selected builds</span></a>
-                <a href="#contact" class="ghost-action"><span data-i18n="sayHello">Say hello</span></a>
+                <a href="#projects" class="primary-action"><span data-i18n="viewBuilds">Explore case studies</span></a>
+                <a href="Adewale_Adeogun_Sr_Software_Engineer.pdf" class="ghost-action" download type="application/pdf">Download CV</a>
             </div>
 
             <div class="metric-strip">
-                <article class="metric-card tilt-card">
-                    <strong class="counter" data-target="4" data-suffix="+">4+</strong>
-                    <span>Years of professional engineering</span>
+                <article class="metric-card"><strong>1,000+</strong><span>Daily AI-enabled visit reschedules</span></article>
+                <article class="metric-card"><strong>90%</strong><span>Reduction in manual effort</span></article>
+                <article class="metric-card"><strong>$3.4M</strong><span>EVV payroll savings delivered</span></article>
+                <article class="metric-card"><strong>14</strong><span>US states supported through reimbursement reporting</span></article>
+            </div>
+        </section>
+
+        <section class="about-section section" id="about">
+            <div class="section-heading"><h2>How I Deliver Solutions</h2></div>
+            <div class="principle-grid">
+                <article><span>01</span><img src="images/search.svg" alt="" width="20" height="20"><h3>Discover</h3><p>Work directly with customers and stakeholders to understand business objectives, workflows and operational constraints.</p></article>
+                <article><span>02</span><img src="images/database.svg" alt="" width="20" height="20"><h3>Architect</h3><p>Design the solution, select appropriate technologies, assess integrations and establish security and operational requirements.</p></article>
+                <article><span>03</span><img src="images/code.svg" alt="" width="20" height="20"><h3>Build</h3><p>Develop backend services, AI agents, integrations, applications and reusable components.</p></article>
+                <article><span>04</span><img src="images/gear.svg" alt="" width="20" height="20"><h3>Validate</h3><p>Collaborate with users to test the solution, validate outcomes and refine the implementation.</p></article>
+                <article><span>05</span><img src="images/arrow-up-right.svg" alt="" width="20" height="20"><h3>Deploy</h3><p>Implement CI/CD, release controls, monitoring and production support.</p></article>
+                <article><span>06</span><img src="images/bolt.svg" alt="" width="20" height="20"><h3>Measure &amp; improve</h3><p>Track business impact, investigate production issues and optimise the solution based on feedback.</p></article>
+            </div>
+            <a class="case-link" href="#projects">Explore the case studies</a>
+            <div class="about-showcase">
+                <article class="about-statement">
+                    <h3>About</h3>
+                    <p><strong>Senior AI &amp; Software Engineer</strong><br>Forward Deployed Engineering · Lagos, Nigeria</p>
+                    <div class="about-disciplines" aria-label="Engineering disciplines">
+                        <span>Software Engineering</span><span>Solutions Architecture</span><span>AI Engineering</span><span>Technical Consulting</span><span>Customer-facing Engineering</span><span>Fintech</span>
+                    </div>
                 </article>
-                <article class="metric-card tilt-card">
-                    <strong class="counter" data-target="3" data-suffix="+">3+</strong>
-                    <span>Years healthcare automation</span>
+                <div class="about-copy">
+                    <p>I am a Senior AI and Software Engineer specialising in forward deployed engineering, enterprise integrations and intelligent automation.</p>
+                    <p>My work sits at the intersection of software engineering, solutions architecture and technical consulting. I work directly with business stakeholders and technical teams to understand complex operational challenges, design scalable solutions, develop the required software and take ownership of production delivery.</p>
+                    <p>My professional experience spans healthcare and energy operations, complemented by hands-on engineering projects involving digital banking, payment systems, AI-assisted developer tooling and backend platforms.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-section section" id="projects">
+            <div class="section-heading compact">
+                <p class="eyebrow">Selected work / Case-file index</p>
+                <h2>Case Studies</h2>
+                <p>Production delivery, AI tools and fintech prototypes.</p>
+                <p class="project-data-note"><strong>About the data:</strong> Public project demos use simulated or anonymised records, with real customer and user data removed. Banking and payment flows run in test mode. Production case studies describe real work; Spotify, coding activity and F1 panels use live account activity or public data.</p>
+            </div>
+
+            <div class="project-workspace">
+            <aside class="project-explorer" aria-label="Project categories">
+                <div class="workspace-bar"><span class="workspace-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Explorer</span></div>
+                <p class="project-explorer-title">Projects <strong>14</strong></p>
+                <div class="project-filter">
+                    <button type="button" data-filter="all" aria-pressed="true" class="active">All</button>
+                    <button type="button" data-filter="ai" aria-pressed="false">AI &amp; Agents</button>
+                    <button type="button" data-filter="fintech" aria-pressed="false">Fintech</button>
+                    <button type="button" data-filter="integration" aria-pressed="false">Enterprise Integration</button>
+                    <button type="button" data-filter="production" aria-pressed="false">Production Case Studies</button>
+                    <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
+                    <button type="button" data-filter="fullstack" aria-pressed="false">Full Stack</button>
+                    <button type="button" data-filter="lab" aria-pressed="false">Engineering Lab</button>
+                </div>
+                <p class="project-explorer-note">Select a category to filter the work.</p>
+            </aside>
+
+            <div class="project-listings"><div class="project-grid featured-grid">
+                <article class="project-card featured-case" id="ai-visit-rescheduling" data-category="ai integration production">
+                    <p class="eyebrow">Production AI delivery</p>
+                    <h3>AI-Powered Healthcare Visit Rescheduling</h3>
+                    <p>Designed and delivered an AI voice-agent integration with UiPath and enterprise healthcare workflows to handle high-volume nursing visit changes. Eliminated 90% of manual effort and enabled 1,000+ reschedules per day.</p>
+                    <details class="case-detail" id="ai-visit-rescheduling-detail">
+                        <summary>Read case study</summary>
+                        <div class="case-content">
+                            <section><h4>Business problem</h4><p>Nursing visit rescheduling was previously managed manually by call centre teams, creating a significant operational workload and limiting responsiveness.</p></section>
+                            <section><h4>Stakeholders and users</h4><p>Healthcare operations, call centre teams, subject-matter experts and technical teams.</p></section>
+                            <section><h4>My responsibilities</h4><p>Designed and built the voice-agent integration. Worked with healthcare operations, SMEs and technical teams on discovery, scoping, validation, release and production support.</p></section>
+                            <section><h4>Technical architecture</h4>
+                                <figure>
+                                    <figcaption>Conceptual workflow</figcaption>
+                                    <ol class="case-flow"><li>Patient or call centre request</li><li>AI voice agent</li><li>Validation and workflow integration</li><li>Automated execution or human review for exceptions</li><li>Healthcare operations</li></ol>
+                                </figure>
+                            </section>
+                            <section><h4>Engineering decisions</h4><p>Connected voice intake to workflow automation. In related agentic workflows, used guardrails and human review for exceptions.</p></section>
+                            <section><h4>Implementation and deployment</h4><p>Worked with stakeholders on workflow validation and release. Built separate GitHub Actions release controls for development, test and production as part of the wider platform work.</p></section>
+                            <section><h4>Security and reliability</h4><p>The wider agentic automation used prompt guardrails and human review. Internal implementation details are confidential.</p></section>
+                            <section><h4>Measurable results</h4><p>90% reduction in manual effort and over 1,000 nursing visit reschedules per day.</p></section>
+                            <section><h4>Repository or demo</h4><p>Production case summary. Implementation materials are private.</p></section>
+                            <a href="#ai-visit-rescheduling-detail">Case study link</a>
+                        </div>
+                    </details>
                 </article>
-                <article class="metric-card tilt-card">
-                    <strong class="counter" data-target="3" data-suffix="+">3+</strong>
-                    <span>Years in full-stack development</span>
+                <article class="project-card featured-case" id="agent-bob" data-category="ai integration backend lab">
+                    <p class="eyebrow">AI-assisted engineering tool · Electron · JavaScript</p>
+                    <h3>Agent Bob</h3>
+                    <p>Built an AI-assisted desktop tool to record web API traffic, group requests and responses into structured JSON, and pass workflow context to a custom AI coding agent for automation generation.</p>
+                    <details class="case-detail" id="agent-bob-detail">
+                        <summary>Read case study</summary>
+                        <div class="case-content">
+                            <section><h4>Business problem</h4><p>Browser selectors can break when a web interface changes. Integration developers need a way to understand the API workflows behind those interfaces.</p></section>
+                            <section><h4>Stakeholders and users</h4><p>Automation and integration developers investigating workflows they are authorised to inspect.</p></section>
+                            <section><h4>My responsibilities</h4><p>Built the Electron and JavaScript tool for structured capture export and coding-agent handoff.</p></section>
+                            <section><h4>Technical architecture</h4><p>Browser workflow → desktop capture → grouped request and response JSON → custom coding agent → developer review.</p></section>
+                            <section><h4>Engineering decisions</h4><p>Structured exports preserve context for each step so developers can review request and response data together. The coding agent uses that context to assist implementation.</p></section>
+                            <section><h4>Implementation and deployment</h4><p>The developer captures a workflow, reviews and exports the grouped records, then passes them to a coding agent. The example below uses invented values.</p></section>
+                            <section><h4>Security and reliability</h4><p>The demonstration uses synthetic data. Developers review exports and remove confidential fields before reuse.</p></section>
+                            <section><h4>Measurable results</h4><p>Demonstrates API-first discovery and an AI-assisted developer workflow.</p></section>
+                            <figure><figcaption>Synthetic request and response export</figcaption><pre>{
+  "request": {"method": "GET", "path": "/example/visits/DEMO-42"},
+  "response": {"status": 200, "body": {"state": "confirmed"}}
+}</pre></figure>
+                            <section><h4>Repository or demo</h4><a href="https://github.com/a-adewale/BobAgentApp">Source code and setup</a></section>
+                            <a href="#agent-bob-detail">Case study link</a>
+                        </div>
+                    </details>
                 </article>
-                <article class="metric-card tilt-card">
-                    <strong class="counter" data-target="100" data-suffix="+">100+</strong>
-                    <span>Weekly manual hours removed across three healthcare workflows</span>
+                <article class="project-card featured-case" id="ledgercore" data-category="fintech backend fullstack">
+                    <p class="eyebrow">Fintech architecture prototype · ASP.NET Core · EF Core · PostgreSQL · React</p>
+                    <h3>LedgerCore</h3>
+                    <p>Designed a simulated banking and payments platform with paired debit and credit postings, serializable transactions, idempotency, settlement booking, independent approvals, reconciliation, JWT/OIDC and Paystack test checkout. Includes Docker Compose, CI and integration and load tests.</p>
+                    <details class="case-detail" id="ledgercore-detail">
+                        <summary>Read case study</summary>
+                        <div class="case-content">
+                            <section><h4>Business problem</h4><p>Model how a payments platform posts balanced transactions, handles retries and reconciles settlement.</p></section>
+                            <section><h4>Stakeholders and users</h4><p>Prototype users include account holders, reviewers and operators responsible for settlement.</p></section>
+                            <section><h4>My responsibilities</h4><p>Built the UI and backend workflows for posting, approval, settlement and reconciliation.</p></section>
+                            <section><h4>Technical architecture</h4>
+                                <figure>
+                                    <figcaption>Simplified LedgerCore architecture</figcaption>
+                                    <ol class="case-flow"><li>React dashboard and demo roles</li><li>ASP.NET Core API with workflow authorization</li><li>EF Core and PostgreSQL for payments, paired journal entries and audit events</li></ol>
+                                </figure>
+                                <p>Paystack test checkout credits a separate NGN balance. The USD ledger handles internal transfers and external settlement booking.</p>
+                            </section>
+                            <section><h4>Engineering decisions</h4><p>Paired postings maintain debit and credit balance. Serializable transactions protect concurrent writes. Repeating the same idempotency key and payload replays the saved payment, while a changed payload returns a conflict. Separate users request, review and approve payments.</p></section>
+                            <section><h4>Implementation and deployment</h4><p>Docker Compose seeds fictional accounts. CI validates the API against PostgreSQL. Integration tests cover concurrent idempotency, overspend protection, approvals and reconciliation. Database checks recompute balances from journal entries.</p><p><a href="https://github.com/a-adewale/LedgerCore/tree/HEAD/tests">Integration, load and ledger invariant tests</a></p></section>
+                            <section><h4>Security and reliability</h4><p>JWT/OIDC access controls protect routes. Approval and reconciliation workflows support review and verification.</p></section>
+                            <section><h4>Measurable results</h4><p>The isolated demo passed its integration suite and database ledger invariants. All 160 requests in the local load run completed successfully at a concurrency of eight. The platform uses test-mode checkout and simulated funds.</p></section>
+                            <section><h4>Repository or demo</h4><a href="https://github.com/a-adewale/LedgerCore">Source code and setup</a></section>
+                            <div class="case-screenshots">
+                                <figure>
+                                    <figcaption>LedgerCore dashboard with fictional demo accounts</figcaption>
+                                    <img src="images/ledgercore-demo-overview.webp" alt="LedgerCore demo dashboard showing account balances, cash flow and recent transactions" width="1280" height="820" loading="lazy">
+                                </figure>
+                                <figure>
+                                    <figcaption>Transfer form before review</figcaption>
+                                    <img src="images/ledgercore-demo-transfer.webp" alt="LedgerCore demo transfer form with account selection, amount, memo and scheduling fields" width="1280" height="820" loading="lazy">
+                                </figure>
+                            </div>
+                            <a href="#ledgercore-detail">Case study link</a>
+                        </div>
+                    </details>
                 </article>
+                <article class="project-card featured-case" id="northstar" data-category="fintech backend fullstack">
+                    <p class="eyebrow">Nigerian banking prototype · NestJS · TypeScript · React · MongoDB</p>
+                    <h3>Northstar Banking Lab</h3>
+                    <p>Built a simulated Nigerian digital banking platform with authenticated accounts, atomic transfers, idempotency, protected API routes and Paystack test checkout and account resolution. Includes REST and Swagger APIs and Jest/Supertest integration tests.</p>
+                    <details class="case-detail" id="northstar-detail">
+                        <summary>Read case study</summary>
+                        <div class="case-content">
+                            <section><h4>Business problem</h4><p>Model Nigerian account resolution and payment workflows in a test-mode digital banking application.</p></section>
+                            <section><h4>Stakeholders and users</h4><p>Prototype users include customers opening accounts and making simulated transfers, and developers exploring API contracts.</p></section>
+                            <section><h4>My responsibilities</h4><p>Built the React client, NestJS APIs and MongoDB persistence for accounts, payments and transfers.</p></section>
+                            <section><h4>Technical architecture</h4><p>React client → NestJS REST API documented with Swagger → MongoDB accounts and ledger. Paystack test flows cover checkout and account resolution.</p></section>
+                            <section><h4>Engineering decisions</h4><p>Atomic transactions keep related ledger updates together. Idempotency keys protect transfer retries.</p></section>
+                            <section><h4>Implementation and deployment</h4><p>Swagger documents API contracts. Jest and Supertest cover API behaviour. Payment verification uses Paystack test checkout and simulated records.</p></section>
+                            <section><h4>Security and reliability</h4><p>Authenticated accounts and protected routes limit access. Atomic writes and duplicate-request handling support reliability.</p></section>
+                            <section><h4>Measurable results</h4><p>Demonstrates Nigerian account resolution and payment flows. Funds and transfers are simulated.</p></section>
+                            <section><h4>Repository or demo</h4><a href="https://github.com/a-adewale/northstar.">Source code and setup</a></section>
+                            <a href="#northstar-detail">Case study link</a>
+                        </div>
+                    </details>
+                </article>
+                <article class="project-card featured-case" id="enterprise-healthcare" data-category="integration production backend">
+                    <p class="eyebrow">Production integration · UiPath · Python · REST APIs</p>
+                    <h3>Enterprise Healthcare Workflow Automation</h3>
+                    <p>Delivered unattended visit-confirmation, invoice-adjustment and rejected-claims workflows, removing approximately 100 manual hours per week across the three processes.</p>
+                    <details class="case-detail" id="enterprise-healthcare-detail">
+                        <summary>Read case study</summary>
+                        <div class="case-content">
+                            <section><h4>Business problem</h4><p>Manual visit confirmation, invoice adjustment and rejected-claims processing consumed time across three separate workflows.</p></section>
+                            <section><h4>Stakeholders and users</h4><p>Healthcare operational teams responsible for visits, billing and claims.</p></section>
+                            <section><h4>My responsibilities</h4><p>Delivered unattended workflows that integrated enterprise tools and operational APIs.</p></section>
+                            <section><h4>Technical architecture</h4><p>UiPath workflows with Python and REST API integrations across visit, billing and claims operations.</p></section>
+                            <section><h4>Engineering decisions</h4><p>Used unattended processing for repeatable operational work. Detailed customer systems and rules remain confidential.</p></section>
+                            <section><h4>Implementation and deployment</h4><p>Implemented three workflows for operational use. This work is separate from the AI voice-agent rescheduling case.</p></section>
+                            <section><h4>Security and reliability</h4><p>Public materials contain no patient records, credentials, internal endpoints or proprietary screenshots.</p></section>
+                            <section><h4>Measurable results</h4><p>Approximately 50 hours per week for visit confirmation, 40 for invoice adjustments and 10 for rejected claims. These figures are separate from the AI rescheduling outcome.</p></section>
+                            <section><h4>Repository or demo</h4><p>Production case summary. Implementation materials are private.</p></section>
+                            <a href="#enterprise-healthcare-detail">Case study link</a>
+                        </div>
+                    </details>
+                </article>
+            </div>
+            <details class="additional-projects" id="additionalProjects">
+                <summary>Additional Engineering Projects</summary>
+            <div class="project-grid additional-project-grid">
+                <article class="project-card tilt-card" data-category="lab backend fullstack">
+                    <p class="project-discipline">FULL STACK</p>
+                    <h3>DevBoard</h3>
+                    <p>Built a collaborative workspace and issue board with React, an ASP.NET Core API, EF Core persistence, role-aware project workflows, and integration tests.</p>
+                    <div class="tag-row"><span>React</span><span>ASP.NET Core</span><span>PostgreSQL</span><span>TypeScript</span></div>
+                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/dev-board" target="_blank" rel="noopener noreferrer" aria-label="View DevBoard code on GitHub">Source code</a></div>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab backend fullstack fintech">
+                    <p class="project-discipline">FULL STACK</p>
+                    <h3>Digital Library System</h3>
+                    <p>Created a book-lending app with member records, borrowing and overdue tracking, an admin dashboard, and Paystack test fine payments.</p>
+                    <div class="tag-row"><span>Flask</span><span>SQLite</span><span>JavaScript</span><span>Paystack</span></div>
+                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/DigitalLibraryWebSystem" target="_blank" rel="noopener noreferrer" aria-label="View Digital Library System code on GitHub">Source code</a></div>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab backend integration">
+                    <p class="project-discipline">API TOOLING</p>
+                    <h3>ExpressGen</h3>
+                    <p>Built a Python CLI that generates Express.js and Prisma REST APIs from JSON schemas, including validation, relations, and route-level role checks.</p>
+                    <div class="tag-row"><span>Python</span><span>Express.js</span><span>Prisma</span><span>RBAC</span></div>
+                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/ExpressGen" target="_blank" rel="noopener noreferrer" aria-label="View ExpressGen code on GitHub">Source code</a></div>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab backend">
+                    <p class="project-discipline">SYSTEMS</p>
+                    <h3>RelayForge</h3>
+                    <p>Developed a C++20 event-ingestion service with pooled buffers, bounded queues, topic routing, duplicate suppression, and a WAL-like sink.</p>
+                    <div class="tag-row"><span>C++20</span><span>Concurrency</span><span>Event ingestion</span></div>
+                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/RelayForgeLifecycleHardeningStage" target="_blank" rel="noopener noreferrer" aria-label="View RelayForge code on GitHub">Source code</a></div>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab fintech">
+                    <p class="project-discipline">INTERFACE</p>
+                    <h3>Brokerse Finance Interface</h3>
+                    <p>Designed a responsive finance interface with USD-to-NGN conversion, Paystack test checkout, and a locally simulated Prime wallet.</p>
+                    <div class="tag-row"><span>JavaScript</span><span>Responsive UI</span><span>Paystack test</span></div>
+                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/Brokerse.website" target="_blank" rel="noopener noreferrer" aria-label="View Brokerse Finance Interface code on GitHub">Source code</a></div>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab backend fullstack">
+                    <p class="project-discipline">PLATFORM</p>
+                    <h3>Educational Coding Platform</h3>
+                    <p>
+                        Prototyped a gamified learning platform with responsive UI, FastAPI routes, SQLite3 schema planning, code-feedback workflows, and student progress tracking.
+                    </p>
+                    <div class="tag-row"><span>FastAPI</span><span>SQLite3</span><span>UI Architecture</span></div>
+                    <button class="project-more" type="button">Read more</button>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab backend">
+                    <p class="project-discipline">DATA</p>
+                    <h3>Large-Scale Web Extraction & Code Parsing</h3>
+                    <p>
+                        Built a Python and JavaScript workflow to ingest and restructure a 25-page web platform, remove layout-heavy markup, and generate clean standalone files.
+                    </p>
+                    <div class="tag-row"><span>Python</span><span>Parsing</span><span>JavaScript</span></div>
+                    <button class="project-more" type="button">Read more</button>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab">
+                    <p class="project-discipline">HARDWARE</p>
+                    <h3>Automated Electric Groundnut Roaster</h3>
+                    <p>
+                        Developed C++ and microcontroller control logic for a roasting system integrating electrical heating, sensor inputs, thermal behaviour, and hardware operation.
+                    </p>
+                    <div class="tag-row"><span>C++</span><span>Microcontrollers</span><span>Thermal control</span></div>
+                    <button class="project-more" type="button">Read more</button>
+                </article>
+
+                <article class="project-card tilt-card" data-category="lab">
+                    <p class="project-discipline">INTERFACE</p>
+                    <h3>UI Replication & Front-End Systems</h3>
+                    <p>
+                        Built responsive Figma-to-code interfaces and stateful interactions including navigation, search, modals, mobile menus, and translation controls.
+                    </p>
+                    <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <button class="project-more" type="button">Read more</button>
+                </article>
+
+            </div>
+            </details>
+            </div>
+            </div>
+            <a class="all-projects-link" href="https://github.com/a-adewale" target="_blank" rel="noopener noreferrer">All GitHub projects</a>
+        </section>
+
+        <section class="experience-section section" id="experience">
+            <div class="section-heading compact professional-heading">
+                <p class="eyebrow">Experience / Production practice</p>
+                <h2>Production work, measured in outcomes.</h2>
+            </div>
+
+            <div class="experience-ledger">
+                <article class="timeline-item experience-card tilt-card">
+                    <div class="experience-rail"><strong>01</strong><span></span></div>
+                    <div class="experience-body">
+                        <header class="experience-summary">
+                            <div class="timeline-meta current-employer">
+                                <strong>Help At Home LLC</strong>
+                                <span>Chicago, United States</span>
+                                <span>May 2023 to present</span>
+                            </div>
+                            <h3>Senior AI &amp; RPA Engineer (Contract)</h3>
+                        </header>
+                        <p>Built an AI voice-agent and UiPath integration for high-volume nursing visit rescheduling. Integrated LLM-backed agents with enterprise APIs for task execution and exception handling, with prompt design, guardrails, and human review.</p>
+                        <p>Lead and mentor three developers through solution design and code reviews. Partner with healthcare operations and infrastructure teams on scoping, UAT, release approvals, incident resolution, and handover. Led the UiPath rollout from licensing and cloud provisioning through Orchestrator and robot setup, and built GitHub Actions pipelines for build, test, packaging, approval, and deployment across three environments.</p>
+                        <div class="experience-impact">
+                            <span><strong>1,000+</strong>nursing visit reschedules per day</span>
+                            <span><strong>90%</strong>less manual effort for visit rescheduling</span>
+                        </div>
+                        <a class="case-link" href="#ai-visit-rescheduling-detail">AI rescheduling case study</a>
+                    </div>
+                </article>
+
+                <article class="timeline-item experience-card tilt-card">
+                    <div class="experience-rail"><strong>02</strong><span></span></div>
+                    <div class="experience-body">
+                        <header class="experience-summary">
+                            <div class="timeline-meta">
+                                <strong>Rockae</strong>
+                                <span>Leeds, United Kingdom</span>
+                                <span>Jan 2022 to May 2023</span>
+                            </div>
+                            <h3>Senior Automation Engineer (Contract)</h3>
+                        </header>
+                        <p>Led an API-first transition across client engagements, replacing fragile browser automation with reusable integrations for legacy systems, cloud applications, and databases. Designed and supported event-driven UiPath workflows using queues, triggers, and shared components.</p>
+                        <p>Mapped current and future workflows directly with client stakeholders, driving efficiency gains of up to 35%. Delivered Electronic Visit Verification payroll automation, nursing reimbursement reporting across 14 U.S. states, and annual overhead-adjustment savings.</p>
+                        <div class="experience-impact">
+                            <span><strong>$3.4M</strong>saved through payroll automation</span>
+                            <span><strong>$2M+</strong>in potential revenue losses prevented</span>
+                            <span><strong>$1.2M+</strong>in annual overhead-adjustment savings</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline-item experience-card tilt-card">
+                    <div class="experience-rail"><strong>03</strong><span></span></div>
+                    <div class="experience-body">
+                        <header class="experience-summary">
+                            <div class="timeline-meta">
+                                <strong>TotalEnergies</strong>
+                                <span>Lagos, Nigeria</span>
+                                <span>Jan 2021 to Jan 2022</span>
+                            </div>
+                            <h3>RPA Developer (Full-time Contract)</h3>
+                        </header>
+                        <p>Led the migration of legacy Python automations to UiPath, introducing queue-based processing, Orchestrator scheduling, structured logging, and reusable exception handling.</p>
+                        <p>Partnered with clients, analysts, subject-matter experts, and engineers to define scope, design solutions, support UAT, deploy, and provide post-launch support. Resolved defects using structured logs, prepared design documents, runbooks and release notes, and mentored developers through walkthroughs and code reviews.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="skills-section section" id="skills">
+            <div class="section-heading compact">
+                <p class="eyebrow">Stack / Working tools</p>
+                <h2>Technical Stack</h2>
+            </div>
+
+            <div class="skills-universe" id="skillsUniverse" aria-label="Interactive globe of engineering skills">
+                <div class="skills-globe" id="skillsGlobe" role="img" aria-label="Rotating globe of tools and technologies. Drag to rotate.">
+                    <canvas class="skills-globe-canvas" id="skillsGlobeCanvas" aria-hidden="true"></canvas>
+                    <div class="skills-globe-nodes" id="skillsGlobeNodes" aria-hidden="true"></div>
+                </div>
+                <p class="skills-globe-hint">Drag to explore the stack <span aria-hidden="true">↔</span></p>
+            </div>
+
+            <div class="stack-grid">
+                <article class="stack-card"><h3>AI Engineering</h3><p>AI agents, agentic automation, LLM integration, prompt engineering, voice agents, human-in-the-loop and AI guardrails.</p></article>
+                <article class="stack-card"><h3>AI-Assisted Development</h3><p>Claude, Cursor, GitHub Copilot and Gemini for AI-assisted software development and debugging.</p></article>
+                <article class="stack-card"><h3>Backend &amp; Full-Stack Engineering</h3><p>C#, ASP.NET Core, Python, FastAPI, Flask, NestJS, Node.js, TypeScript, React and REST APIs.</p></article>
+                <article class="stack-card"><h3>Solutions Architecture</h3><p>API-first architecture, event-driven systems, enterprise integration, system design, authentication and scalable workflows.</p></article>
+                <article class="stack-card"><h3>Fintech Engineering</h3><p>Paystack test integrations, double-entry ledgers, atomic transactions, idempotency, settlement workflows, reconciliation and PostgreSQL.</p></article>
+                <article class="stack-card"><h3>Cloud, DevOps &amp; Automation</h3><p>Azure, Docker, GitHub Actions, CI/CD, UiPath, Orchestrator, Maestro and n8n.</p></article>
             </div>
         </section>
 
         <section class="play-section section" id="play">
             <div class="section-heading">
                 <p class="eyebrow">Play console</p>
-                <h2>A live corner of the portfolio.</h2>
+                <h2>Engineering Lab</h2>
                 <p>Listening activity, build status, and controls for shaping how the portfolio feels while you explore it.</p>
                 <p class="console-instruction">Click to interact.</p>
             </div>
 
             <div class="console-grid">
-                <article class="console-card console-intro">
-                    <span class="console-label"><span class="status-dot"></span> Status</span>
-                    <div>
-                        <p class="console-overline" id="wakatimeStatus">Checking WakaTime...</p>
+                <article class="console-card console-intro" aria-labelledby="developmentStatusLabel">
+                    <span class="console-label" id="developmentStatusLabel"><span class="status-dot" aria-hidden="true"></span> Development Status</span>
+                    <div aria-live="polite">
+                        <p class="console-overline" id="wakatimeStatus">Checking live activity…</p>
                         <h3 id="wakatimeHeading">See what I am working on</h3>
                         <p class="wakatime-detail" id="wakatimeDetail">Live development activity will appear here.</p>
                     </div>
                     <a id="wakatimeLink" href="https://wakatime.com" target="_blank" rel="noopener noreferrer">View coding activity <span class="share-icon" aria-hidden="true"></span></a>
                 </article>
 
-                <article class="spotify-card console-spotify console-spotify-compact" id="spotifyCard" aria-labelledby="spotifyHeading" aria-live="polite">
+                <article class="spotify-card console-spotify console-spotify-compact" id="spotifyCard" hidden aria-labelledby="spotifyHeading" aria-live="polite">
                     <span class="console-label">Currently listening</span>
                     <div class="spotify-main">
                         <div class="spotify-artwork-wrap">
@@ -197,7 +541,7 @@
                     <div class="typeface-preview"><span class="type-big">Aa</span><small id="typefaceCurrent">Default · 1/3</small></div>
                     <h3>Typeface</h3>
                     <p>Cycle through three carefully matched reading styles.</p>
-                    <span class="play-action" aria-hidden="true"></span>
+                    <span class="play-action" aria-hidden="true">Click</span>
                 </button>
 
                 <button class="play-card console-control console-palette active tilt-card" id="paletteCard" type="button">
@@ -210,7 +554,7 @@
                     </div>
                     <h3>Palette</h3>
                     <p>Switch between red, green, blue, and gold accent modes.</p>
-                    <span class="play-action" aria-hidden="true"></span>
+                    <span class="play-action" aria-hidden="true">Click</span>
                 </button>
 
                 <button class="play-card console-control tilt-card" id="vibeCard" type="button">
@@ -219,7 +563,7 @@
                     <h3>Vibes</h3>
                     <p>Cycle ambient lights and card motion.</p>
                     <small class="vibe-current" id="vibeCurrent">Full ambient</small>
-                    <span class="play-action" aria-hidden="true"></span>
+                    <span class="play-action" aria-hidden="true">Click</span>
                 </button>
 
                 <article class="play-card f1-card" id="f1Card">
@@ -233,7 +577,7 @@
                             <button class="f1-folder-sheet f1-folder-sheet-three" type="button" data-f1-view="lab" tabindex="-1" aria-hidden="true">Race Lab</button>
                         </span>
                         <span class="f1-folder-hint f1-folder-hint-mobile">Tap to explore</span>
-                        <span class="f1-folder-hint f1-folder-hint-desktop">Hover to explore</span>
+                        <span class="f1-folder-hint f1-folder-hint-desktop">Click to explore</span>
                     </div>
                     <div class="f1-folder-details" id="f1FolderDetails" aria-hidden="true"><span>Calendar</span><span>Driver form</span><span>Race Lab</span></div>
                 </article>
@@ -243,282 +587,19 @@
                     <div class="contrast-preview" aria-hidden="true"><span></span></div>
                     <h3>Contrast</h3>
                     <p>Boost text and borders for a sharper reading experience.</p>
-                    <span class="play-action" aria-hidden="true"></span>
+                    <span class="play-action" aria-hidden="true">Click</span>
                 </button>
 
             </div>
         </section>
 
-
-        <section class="skills-section section" id="skills">
-            <div class="section-heading compact">
-                <span class="section-command" aria-hidden="true">$ cat skills.json</span>
-                <p class="eyebrow">Stack / Working tools</p>
-                <h2>Tools I build with.</h2>
-            </div>
-
-            <div class="skills-universe" id="skillsUniverse" aria-label="Interactive globe of engineering skills">
-                <div class="skills-globe" id="skillsGlobe" role="img" aria-label="Rotating globe of tools and technologies. Drag to rotate.">
-                    <canvas class="skills-globe-canvas" id="skillsGlobeCanvas" aria-hidden="true"></canvas>
-                    <div class="skills-globe-nodes" id="skillsGlobeNodes" aria-hidden="true"></div>
-                </div>
-                <p class="skills-globe-hint">Drag to explore the stack <span aria-hidden="true">↔</span></p>
-            </div>
-
-            <div class="stack-grid">
-                <article class="stack-card tilt-card">
-                    <h3>Backend & APIs</h3>
-                    <p>Python, C#, VB.NET, Node.js, FastAPI, Flask, Express.js, ASP.NET, Entity Framework, REST/HTTP APIs, JSON, SQL, SQLite, and MongoDB.</p>
-                </article>
-
-                <article class="stack-card tilt-card">
-                    <h3>Web & Interfaces</h3>
-                    <p>JavaScript, HTML5, CSS3, Next.js, responsive layouts, Figma-to-code, reusable components, DOM interactions, and accessible controls.</p>
-                </article>
-
-                <article class="stack-card tilt-card">
-                    <h3>Automation & Data</h3>
-                    <p>UiPath, Orchestrator, REFramework, Blue Prism, Power Automate, Selenium, Power BI, SPSS, data processing, and reporting.</p>
-                </article>
-
-                <article class="stack-card tilt-card">
-                    <h3>Cloud & Systems</h3>
-                    <p>AWS, Azure, Git, GitHub, SharePoint, Jira, C++, Unreal Engine 5, microcontrollers, and hardware/software integration.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="about-section section" id="about">
-            <div class="section-heading compact professional-heading">
-                <span class="section-command" aria-hidden="true">~/adewale/about.system</span>
-                <p class="eyebrow">About / Engineering philosophy</p>
-                <h2>Software that holds up beyond the demo.</h2>
-            </div>
-            <div class="about-showcase">
-                <article class="about-statement">
-                    <div class="about-profile">
-                        <span class="about-mark" aria-hidden="true">A<span>/</span>A</span>
-                        <div class="about-profile-info"><span>OPERATOR <strong>Adewale Adeogun</strong></span><span>ROLE <strong>Software Engineer</strong></span><span>BASE <strong>Lagos, Nigeria</strong></span><span>STATUS <strong class="profile-status">Open to opportunities</strong></span></div>
-                    </div>
-                    <p>Engineering useful systems for the work that happens after launch.</p>
-                    <div class="about-disciplines" aria-label="Engineering disciplines">
-                        <span>Backend APIs</span><span>Automation</span><span>Web</span><span>Data</span>
-                    </div>
-                </article>
-                <article class="about-terminal">
-                    <div class="workspace-bar"><span class="workspace-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>user_profile.log</span><span class="workspace-bar-end">~/about</span></div>
-                    <div class="about-terminal-body">
-                        <p class="terminal-prompt"><span>➜</span> whoami</p>
-                        <p class="terminal-output">I am a software engineer working across backend APIs, data processing, web interfaces, and automation. My work in healthcare and energy starts with the real workflow, then builds toward software people can trust in production.</p>
-                        <p class="terminal-prompt"><span>➜</span> cat approach.md</p>
-                        <p class="terminal-output">Understand the workflow. Build for real users. Plan for failure. Measure what improves.</p>
-                        <span class="terminal-cursor" aria-hidden="true">_</span>
-                    </div>
-                </article>
-            </div>
-            <div class="principle-grid">
-                <article><span>01</span><h3>Understand the workflow</h3><p>Map the data, dependencies, people, and exceptions before choosing the implementation.</p></article>
-                <article><span>02</span><h3>Build useful interfaces</h3><p>Connect APIs, data stores, and responsive UI around the work users actually need to do.</p></article>
-                <article><span>03</span><h3>Plan for failure</h3><p>Use validation, exception handling, tests, and clear runbooks to support live operations.</p></article>
-                <article><span>04</span><h3>Measure the result</h3><p>Track time saved, accuracy improved, and the cost of maintaining the system.</p></article>
-            </div>
-        </section>
-
-        <section class="experience-section section" id="experience">
-            <div class="section-heading compact professional-heading">
-                <span class="section-command" aria-hidden="true">$ git log --work --oneline</span>
-                <p class="eyebrow">Experience / Production practice</p>
-                <h2>Production work, measured in outcomes.</h2>
-            </div>
-
-            <div class="experience-ledger">
-                <article class="timeline-item experience-card tilt-card">
-                    <div class="experience-rail"><strong>01</strong><span></span></div>
-                    <div class="experience-body">
-                    <div class="commit-bar"><span>01 / WORK</span><strong>HEAD → senior-rpa</strong><small>Deskstones Limited</small></div>
-                    <div class="experience-topline"><div class="timeline-meta">Deskstones Limited · Leeds, UK · 2025–present</div></div>
-                    <h3>Senior RPA Developer</h3>
-                    <p>Promoted in 2025; now lead two developers delivering production automations and backend integrations. Build with UiPath, VB.NET, Python, JavaScript, HTML/CSS, CMD, REST APIs, Azure and AWS, with testing, exception handling and runbooks for live workflows.</p>
-                    <p class="experience-independent"><strong>Full-stack work alongside this role</strong> Built React/TypeScript interfaces and NestJS, ASP.NET Core, Express.js and Flask APIs across Northstar, DevBoard, ExpressGen and Digital Library. MongoDB, PostgreSQL, SQLite, Prisma/EF Core, access controls, idempotent writes, tests and CI inform how I design automation dashboards, integration services and auditable workflows.</p>
-                    <div class="experience-impact senior-impact"><span><strong>60%</strong>faster payroll processing</span><span><strong>~70%</strong>estimated processing cost savings</span><span><strong>~80%</strong>estimated manual staff time freed</span></div>
-                    <div class="tag-row experience-tools" aria-label="Technologies used"><span class="experience-tech"><span class="tech-logo"><img src="images/uipath.svg" alt="" aria-hidden="true" loading="lazy"></span>UiPath</span><span class="experience-tech"><span class="tech-logo"><img src="images/dotnet.svg" alt="" aria-hidden="true" loading="lazy"></span>VB.NET</span><span class="experience-tech"><span class="tech-logo"><img src="images/python.svg" alt="" aria-hidden="true" loading="lazy"></span>Python</span><span class="experience-tech"><span class="tech-logo"><img src="images/js.svg" alt="" aria-hidden="true" loading="lazy"></span>JavaScript</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/text.png" alt="" aria-hidden="true" loading="lazy"></span>HTML5</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/css-3.png" alt="" aria-hidden="true" loading="lazy"></span>CSS3</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/terminal.svg" alt="" aria-hidden="true" loading="lazy"></span>CMD</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-rest-api-100.png" alt="" aria-hidden="true" loading="lazy"></span>REST APIs</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/azure.png" alt="" aria-hidden="true" loading="lazy"></span>Azure</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-aws-logo-96.png" alt="" aria-hidden="true" loading="lazy"></span>AWS</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/react.svg" alt="" aria-hidden="true" loading="lazy"></span>React</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/typescript.svg" alt="" aria-hidden="true" loading="lazy"></span>TypeScript</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/nestjs.svg" alt="" aria-hidden="true" loading="lazy"></span>NestJS</span><span class="experience-tech"><span class="tech-logo"><img src="images/dotnet.svg" alt="" aria-hidden="true" loading="lazy"></span>ASP.NET Core</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/csharp.svg" alt="" aria-hidden="true" loading="lazy"></span>C#</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/nodejs.png" alt="" aria-hidden="true" loading="lazy"></span>Node.js</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-express-js-100.png" alt="" aria-hidden="true" loading="lazy"></span>Express.js</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-flask-100.png" alt="" aria-hidden="true" loading="lazy"></span>Flask</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/FastAPI.png" alt="" aria-hidden="true" loading="lazy"></span>FastAPI</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/MongoDB.png" alt="" aria-hidden="true" loading="lazy"></span>MongoDB</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/postgresql.svg" alt="" aria-hidden="true" loading="lazy"></span>PostgreSQL</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-sql-100.png" alt="" aria-hidden="true" loading="lazy"></span>SQL</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-sqlite-100.png" alt="" aria-hidden="true" loading="lazy"></span>SQLite</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/prisma.svg" alt="" aria-hidden="true" loading="lazy"></span>Prisma</span><span class="experience-tech"><span class="tech-logo"><img src="images/dotnet.svg" alt="" aria-hidden="true" loading="lazy"></span>EF Core</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/git.png" alt="" aria-hidden="true" loading="lazy"></span>Git / CI</span></div>
-                    </div>
-                </article>
-
-                <article class="timeline-item experience-card tilt-card">
-                    <div class="experience-rail"><strong>02</strong><span></span></div>
-                    <div class="experience-body">
-                    <div class="commit-bar"><span>02 / WORK</span><strong>HEAD → rpa-developer</strong><small>Deskstones Limited</small></div>
-                    <div class="experience-topline"><div class="timeline-meta">Deskstones Limited · Leeds, UK · Oct 2023–2025</div></div>
-                    <h3>RPA Developer</h3>
-                    <p>Built and maintained unattended healthcare workflows for visit confirmation, invoice adjustments, and rejected claims, integrating UiPath, Python, VB.NET, JavaScript, REST APIs, SQL, and production operations.</p>
-                    <div class="experience-impact"><span><strong>~50h</strong>weekly visit-confirmation effort removed</span><span><strong>~40h</strong>weekly invoice-adjustment effort saved</span><span><strong>~10h</strong>weekly rejected-claims effort saved</span></div>
-                    <div class="tag-row experience-tools" aria-label="Technologies used"><span class="experience-tech"><span class="tech-logo"><img src="images/uipath.svg" alt="" aria-hidden="true" loading="lazy"></span>UiPath</span><span class="experience-tech"><span class="tech-logo"><img src="images/python.svg" alt="" aria-hidden="true" loading="lazy"></span>Python</span><span class="experience-tech"><span class="tech-logo"><img src="images/dotnet.svg" alt="" aria-hidden="true" loading="lazy"></span>VB.NET</span><span class="experience-tech"><span class="tech-logo"><img src="images/js.svg" alt="" aria-hidden="true" loading="lazy"></span>JavaScript</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-rest-api-100.png" alt="" aria-hidden="true" loading="lazy"></span>REST APIs</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-sql-100.png" alt="" aria-hidden="true" loading="lazy"></span>SQL</span></div>
-                    </div>
-                </article>
-
-                <article class="timeline-item experience-card tilt-card">
-                    <div class="experience-rail"><strong>03</strong><span></span></div>
-                    <div class="experience-body">
-                    <div class="commit-bar"><span>03 / WORK</span><strong>HEAD → engineer</strong><small>TotalEnergies E&amp;P</small></div>
-                    <div class="experience-topline"><div class="timeline-meta">TotalEnergies E&amp;P Limited · Lagos, Nigeria · Jun 2022–Oct 2023</div></div>
-                    <h3>Software Engineer</h3>
-                    <p>Built automation and data-processing tools for subsea operations, bringing sensor inspections, maintenance logs, and third-party reports into tested workflows for engineers and analysts.</p>
-                    <div class="experience-impact"><span><strong>65%</strong>less manual data entry</span><span><strong>80%</strong>higher data accuracy</span><span><strong>30%</strong>development efficiency gain through reuse</span></div>
-                    <div class="tag-row experience-tools" aria-label="Technologies used"><span class="experience-tech"><span class="tech-logo"><img src="images/python.svg" alt="" aria-hidden="true" loading="lazy"></span>Python</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-sql-100.png" alt="" aria-hidden="true" loading="lazy"></span>SQL</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/git.png" alt="" aria-hidden="true" loading="lazy"></span>Git</span></div>
-                    </div>
-                </article>
-
-                <article class="timeline-item experience-card tilt-card">
-                    <div class="experience-rail"><strong>04</strong><span></span></div>
-                    <div class="experience-body">
-                    <div class="commit-bar"><span>04 / WORK</span><strong>HEAD → intern</strong><small>TotalEnergies E&amp;P</small></div>
-                    <div class="experience-topline"><div class="timeline-meta">TotalEnergies E&amp;P Limited · Lagos, Nigeria · Dec 2021–May 2022</div></div>
-                    <h3>Software Engineering Intern</h3>
-                    <p>Supported subsea engineering work by organising inspection and maintenance data, preparing small Python data-processing tools, and documenting findings for engineers. That hands-on work led into the Software Engineer role.</p>
-                    <div class="tag-row experience-tools" aria-label="Technologies used"><span class="experience-tech"><span class="tech-logo"><img src="images/python.svg" alt="" aria-hidden="true" loading="lazy"></span>Python</span><span class="experience-tech"><span class="tech-logo"><img src="images/skills/icons8-sql-100.png" alt="" aria-hidden="true" loading="lazy"></span>SQL</span></div>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <section class="projects-section section" id="projects">
-            <div class="section-heading compact">
-                <span class="section-command" aria-hidden="true">$ ls ~/selected-work</span>
-                <p class="eyebrow">Selected work / Case-file index</p>
-                <h2>Selected software and automation work.</h2>
-                <p>Explore full-stack products, backend systems, production automation, and hardware work from my engineering practice.</p>
-                <p class="project-data-note"><strong>About the data:</strong> Public project demos use simulated or anonymised records, with real customer and user data removed. Banking and payment flows run in test mode. Production case studies describe real work; Spotify, coding activity and F1 panels use live account activity or public data.</p>
-            </div>
-
-            <div class="project-workspace">
-            <aside class="project-explorer" aria-label="Project categories">
-                <div class="workspace-bar"><span class="workspace-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Explorer</span></div>
-                <p class="project-explorer-title">Projects <strong>11</strong></p>
-                <div class="project-filter">
-                <button class="active" data-filter="all" type="button">All</button>
-                <button data-filter="automation" type="button">Automation</button>
-                <button data-filter="frontend" type="button">Front End</button>
-                <button data-filter="backend" type="button">Backend</button>
-                <button data-filter="data" type="button">Data</button>
-                <button data-filter="hardware" type="button">Hardware</button>
-                </div>
-                <p class="project-explorer-note">Select a category to filter the work.</p>
-            </aside>
-
-            <div class="project-grid">
-                <article class="project-card tilt-card" data-category="frontend backend data">
-                    <div class="project-card-top"><span class="project-number">01 / FULL STACK</span><div class="project-icon"><img src="images/code.svg" alt=""></div></div>
-                    <h3>Northstar Banking Lab</h3>
-                    <p>Built a simulated banking app with authenticated accounts, transaction-safe ledger transfers, searchable receipts, and Paystack test checkout and account lookup.</p>
-                    <div class="tag-row"><span>React</span><span>NestJS</span><span>MongoDB</span><span>TypeScript</span></div>
-                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/northstar." target="_blank" rel="noopener noreferrer" aria-label="View Northstar Banking Lab code on GitHub">View code ↗</a></div>
-                </article>
-
-                <article class="project-card tilt-card" data-category="frontend backend data">
-                    <div class="project-card-top"><span class="project-number">02 / FULL STACK</span><div class="project-icon"><img src="images/code.svg" alt=""></div></div>
-                    <h3>DevBoard</h3>
-                    <p>Built a collaborative workspace and issue board with React, an ASP.NET Core API, EF Core persistence, role-aware project workflows, and integration tests.</p>
-                    <div class="tag-row"><span>React</span><span>ASP.NET Core</span><span>PostgreSQL</span><span>TypeScript</span></div>
-                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/dev-board" target="_blank" rel="noopener noreferrer" aria-label="View DevBoard code on GitHub">View code ↗</a></div>
-                </article>
-
-                <article class="project-card tilt-card" data-category="frontend backend data">
-                    <div class="project-card-top"><span class="project-number">03 / FULL STACK</span><div class="project-icon"><img src="images/database.svg" alt=""></div></div>
-                    <h3>Digital Library System</h3>
-                    <p>Created a book-lending app with member records, borrowing and overdue tracking, an admin dashboard, and Paystack test fine payments.</p>
-                    <div class="tag-row"><span>Flask</span><span>SQLite</span><span>JavaScript</span><span>Paystack</span></div>
-                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/DigitalLibraryWebSystem" target="_blank" rel="noopener noreferrer" aria-label="View Digital Library System code on GitHub">View code ↗</a></div>
-                </article>
-
-                <article class="project-card tilt-card" data-category="automation backend data">
-                    <div class="project-card-top"><span class="project-number">04 / API TOOLING</span><div class="project-icon"><img src="images/gear.svg" alt=""></div></div>
-                    <h3>ExpressGen</h3>
-                    <p>Built a Python CLI that generates Express.js and Prisma REST APIs from JSON schemas, including validation, relations, and route-level role checks.</p>
-                    <div class="tag-row"><span>Python</span><span>Express.js</span><span>Prisma</span><span>RBAC</span></div>
-                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/ExpressGen" target="_blank" rel="noopener noreferrer" aria-label="View ExpressGen code on GitHub">View code ↗</a></div>
-                </article>
-
-                <article class="project-card tilt-card" data-category="backend data">
-                    <div class="project-card-top"><span class="project-number">05 / SYSTEMS</span><div class="project-icon"><img src="images/database.svg" alt=""></div></div>
-                    <h3>RelayForge</h3>
-                    <p>Developed a C++20 event-ingestion service with pooled buffers, bounded queues, topic routing, duplicate suppression, and a WAL-like sink.</p>
-                    <div class="tag-row"><span>C++20</span><span>Concurrency</span><span>Event ingestion</span></div>
-                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/RelayForgeLifecycleHardeningStage" target="_blank" rel="noopener noreferrer" aria-label="View RelayForge code on GitHub">View code ↗</a></div>
-                </article>
-
-                <article class="project-card tilt-card" data-category="frontend data">
-                    <div class="project-card-top"><span class="project-number">06 / INTERFACE</span><div class="project-icon"><img src="images/code.svg" alt=""></div></div>
-                    <h3>Brokerse Finance Interface</h3>
-                    <p>Designed a responsive finance interface with USD-to-NGN conversion, Paystack test checkout, and a locally simulated Prime wallet.</p>
-                    <div class="tag-row"><span>JavaScript</span><span>Responsive UI</span><span>Paystack test</span></div>
-                    <div class="project-actions"><button class="project-more" type="button">Read more</button><a class="project-source" href="https://github.com/a-adewale/Brokerse.website" target="_blank" rel="noopener noreferrer" aria-label="View Brokerse Finance Interface code on GitHub">View code ↗</a></div>
-                </article>
-
-                <article class="project-card tilt-card" data-category="frontend backend data">
-                    <div class="project-card-top"><span class="project-number">07 / PLATFORM</span><div class="project-icon"><img src="images/code.svg" alt=""></div></div>
-                    <h3>Educational Coding Platform</h3>
-                    <p>
-                        Prototyped a gamified learning platform with responsive UI, FastAPI routes, SQLite3 schema planning, code-feedback workflows, and student progress tracking.
-                    </p>
-                    <div class="tag-row"><span>FastAPI</span><span>SQLite3</span><span>UI Architecture</span></div>
-                    <button class="project-more" type="button">Read more</button>
-                </article>
-
-                <article class="project-card tilt-card" data-category="automation backend">
-                    <div class="project-card-top"><span class="project-number">08 / PRODUCTION</span><div class="project-icon"><img src="images/gear.svg" alt=""></div></div>
-                    <h3>Healthcare Workflow Automation</h3>
-                    <p>
-                        Delivered unattended visit-confirmation, invoice-adjustment, and rejected-claims workflows, cutting recurring manual work by roughly 100 hours per week across those processes.
-                    </p>
-                    <div class="tag-row"><span>UiPath</span><span>Python</span><span>REST APIs</span></div>
-                    <button class="project-more" type="button">Read more</button>
-                </article>
-
-                <article class="project-card tilt-card" data-category="data backend">
-                    <div class="project-card-top"><span class="project-number">09 / DATA</span><div class="project-icon"><img src="images/database.svg" alt=""></div></div>
-                    <h3>Large-Scale Web Extraction & Code Parsing</h3>
-                    <p>
-                        Built a Python and JavaScript workflow to ingest and restructure a 25-page web platform, remove layout-heavy markup, and generate clean standalone files.
-                    </p>
-                    <div class="tag-row"><span>Python</span><span>Parsing</span><span>JavaScript</span></div>
-                    <button class="project-more" type="button">Read more</button>
-                </article>
-
-                <article class="project-card tilt-card" data-category="hardware">
-                    <div class="project-card-top"><span class="project-number">10 / HARDWARE</span><div class="project-icon"><img src="images/bolt.svg" alt=""></div></div>
-                    <h3>Automated Electric Groundnut Roaster</h3>
-                    <p>
-                        Developed C++ and microcontroller control logic for a roasting system integrating electrical heating, sensor inputs, thermal behaviour, and hardware operation.
-                    </p>
-                    <div class="tag-row"><span>C++</span><span>Microcontrollers</span><span>Thermal control</span></div>
-                    <button class="project-more" type="button">Read more</button>
-                </article>
-
-                <article class="project-card tilt-card" data-category="frontend">
-                    <div class="project-card-top"><span class="project-number">11 / INTERFACE</span><div class="project-icon"><img src="images/code.svg" alt=""></div></div>
-                    <h3>UI Replication & Front-End Systems</h3>
-                    <p>
-                        Built responsive Figma-to-code interfaces and stateful interactions including navigation, search, modals, mobile menus, and translation controls.
-                    </p>
-                    <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-                    <button class="project-more" type="button">Read more</button>
-                </article>
-
-            </div>
-            </div>
-            <a class="all-projects-link" href="https://github.com/a-adewale" target="_blank" rel="noopener noreferrer">View my GitHub projects <span aria-hidden="true">↗</span></a>
-        </section>
-
         <section class="contact-section section" id="contact">
             <div class="contact-card">
                 <div>
-                    <span class="section-command" aria-hidden="true">$ ./connect.sh</span>
                     <p class="eyebrow">Contact</p>
-                    <h2>Let’s build something reliable.</h2>
+                    <h2>Let’s build something reliable</h2>
                     <p>
-                        I’m interested in backend services, API integrations, production automation, data tools, and web products that need thoughtful engineering.
+                        I am open to Forward Deployed Engineer, Senior AI Engineer and Senior Software Engineer opportunities, particularly where AI-powered solutions, enterprise integrations and digital financial services can solve complex operational problems.
                     </p>
                 </div>
 
@@ -527,7 +608,7 @@
                     <div class="contact-code-body">
                         <span>{</span>
                         <span>  <em>"name"</em>: <strong>"Adewale Adeogun"</strong>,</span>
-                        <span>  <em>"focus"</em>: <strong>"Software engineering"</strong>,</span>
+                        <span>  <em>"focus"</em>: <strong>"AI &amp; Software Engineering / Forward Deployed Engineering"</strong>,</span>
                         <span>  <em>"email"</em>: <a href="mailto:adewaleeadeogun@gmail.com">"adewaleeadeogun@gmail.com"</a>,</span>
                         <span>  <em>"github"</em>: <a href="https://github.com/a-adewale" target="_blank" rel="noopener noreferrer">"@a-adewale"</a></span>
                         <span>}</span>
@@ -559,7 +640,6 @@
             </div>
 
             <div class="email-cta">
-                <h2><span data-i18n="ctaLine1">Need a reliable automation system, web product, or internal tool?</span><br><span data-i18n="ctaLine2">Let’s engineer it properly from idea to production.</span></h2>
                 <a href="mailto:adewaleeadeogun@gmail.com">
                     <span><span data-i18n="sendMessage">Send a message</span></span>
                     adewaleeadeogun@gmail.com
@@ -567,7 +647,7 @@
             </div>
         </section>
         <footer class="site-build-footer" aria-label="How this portfolio was built">
-            <p class="build-footer-title"><span aria-hidden="true">&lt;/&gt;</span> Adewale Adeogun <span class="build-footer-divider">/</span> Software Engineer</p>
+            <p class="build-footer-title"><span aria-hidden="true">&lt;/&gt;</span> Adewale Adeogun <span class="build-footer-divider">/</span> Senior AI &amp; Software Engineer</p>
             <p class="build-footer-intro">Built with HTML, CSS, JavaScript, Node.js, and Vercel serverless functions.</p>
             <div class="backend-notes" aria-label="Live integrations">
                 <p><strong>Spotify</strong><span>Spotify Web API, OAuth token refresh, and a secure Node.js endpoint show the current or latest track.</span></p>
@@ -578,14 +658,14 @@
         </footer>
     </main>
 
-    <div class="modal-backdrop" id="modalBackdrop">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <dialog class="project-dialog" id="modalBackdrop" aria-labelledby="modalTitle">
+        <div class="modal-card">
             <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">×</button>
             <p class="eyebrow">Project detail</p>
             <h2 id="modalTitle">Project title</h2>
             <p id="modalText">Project description</p>
         </div>
-    </div>
+    </dialog>
 
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 

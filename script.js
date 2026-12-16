@@ -1,5 +1,3 @@
-const welcomeScreen = document.getElementById('welcomeScreen');
-const typewriterText = document.getElementById('typewriterText');
 const mobileMenuButton = document.getElementById('mobileMenuButton');
 const sidebar = document.getElementById('sidebar');
 const toastStack = document.getElementById('toastStack');
@@ -7,58 +5,6 @@ const modalBackdrop = document.getElementById('modalBackdrop');
 const modalClose = document.getElementById('modalClose');
 const modalTitle = document.getElementById('modalTitle');
 const modalText = document.getElementById('modalText');
-
-const enterSite = document.getElementById('enterSite');
-const matrixFinal = document.getElementById('matrixFinal');
-const buildLabStage = document.getElementById('buildLabStage');
-
-
-'this is just a lot of default things that might be changed'
-function typeInto(element, text, speed = 76) {
-    return new Promise(resolve => {
-        let index = 0;
-        element.textContent = '';
-
-
-    'this is just s aample text to test the typing effect in the code snippet provided.';
-
-        function tick() {
-            if (index <= text.length) {
-                element.textContent = text.slice(0, index);
-                index += 1;
-                setTimeout(tick, speed);
-            } else {
-                resolve();
-            }
-        }
-
-        tick();
-    });
-}
-
-async function runMatrixWelcome() {
-    if (buildLabStage) buildLabStage.classList.add('show');
-    await typeInto(matrixFinal, 'Welcome to my build lab', 50);
-
-    if (enterSite) {
-        enterSite.classList.add('ready');
-        enterSite.focus();
-    }
-}
-
-if (enterSite) {
-    enterSite.addEventListener('click', () => {
-        welcomeScreen.classList.add('done');
-
-        setTimeout(() => {
-            welcomeScreen.remove();
-        }, 1000);
-    });
-}
-
-window.addEventListener('load', () => {
-    runMatrixWelcome();
-});
 
 function showToast(message) {
     const toast = document.createElement('div');
@@ -74,46 +20,94 @@ function showToast(message) {
     setTimeout(() => toast.remove(), 2900);
 }
 
-function openModal(title, body, sourceElement = null) {
+function openModal(title, body) {
     modalTitle.textContent = title;
     modalText.textContent = body;
-
-    const modalCard = modalBackdrop.querySelector('.modal-card');
-    if (modalCard && sourceElement) {
-        const sourceRect = sourceElement.getBoundingClientRect();
-        const sourceX = sourceRect.left + sourceRect.width / 2;
-        const sourceY = sourceRect.top + sourceRect.height / 2;
-        modalCard.style.transformOrigin = `${Math.round(sourceX / window.innerWidth * 100)}% ${Math.round(sourceY / window.innerHeight * 100)}%`;
-    }
-
-    modalBackdrop.classList.add('active');
-    document.body.classList.add('modal-open');
+    modalBackdrop.showModal();
 }
 
-function closeModal() {
-    modalBackdrop.classList.remove('active');
-    document.body.classList.remove('modal-open');
-}
-
-modalClose.addEventListener('click', closeModal);
-
+modalClose.addEventListener('click', () => modalBackdrop.close());
 modalBackdrop.addEventListener('click', event => {
-    if (event.target === modalBackdrop) closeModal();
+    if (event.target === modalBackdrop) modalBackdrop.close();
 });
 
+function setMobileMenu(open) {
+    sidebar.classList.toggle('active', open);
+    document.body.classList.toggle('nav-open', open);
+    mobileMenuButton.setAttribute('aria-expanded', String(open));
+    mobileMenuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+
 mobileMenuButton.addEventListener('click', () => {
-    sidebar.classList.toggle('active');
-    document.body.classList.toggle('nav-open');
+    const open = !sidebar.classList.contains('active');
+    setMobileMenu(open);
+    if (open) sidebar.querySelector('.side-nav a')?.focus();
 });
 
 document.querySelectorAll('.side-nav a').forEach(link => {
-    link.addEventListener('click', () => {
-        sidebar.classList.remove('active');
-        document.body.classList.remove('nav-open');
-    });
+    link.addEventListener('click', () => setMobileMenu(false));
 });
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function rollMetric(metric) {
+    const value = metric.textContent;
+    const animation = [];
+    const reels = [];
+    const steps = 6;
+    const display = document.createElement('span');
+    display.className = 'metric-reels';
+    display.setAttribute('aria-hidden', 'true');
+    const accessibleValue = document.createElement('span');
+    accessibleValue.className = 'sr-only';
+    accessibleValue.textContent = value;
+
+    for (const character of value) {
+        if (!/\d/.test(character)) {
+            display.append(character);
+            continue;
+        }
+        const viewport = document.createElement('span');
+        viewport.className = 'metric-reel-window';
+        const reel = document.createElement('span');
+        reel.className = 'metric-reel';
+        const target = Number(character);
+        for (let step = steps; step >= 0; step -= 1) {
+            const digit = document.createElement('span');
+            digit.textContent = String((target + 10 - step) % 10);
+            reel.append(digit);
+        }
+        viewport.append(reel);
+        display.append(viewport);
+        reels.push(reel);
+    }
+    metric.replaceChildren(accessibleValue, display);
+    for (const [index, reel] of reels.entries()) {
+        animation.push(reel.animate(
+            [{ transform: 'translateY(0)' }, { transform: `translateY(-${steps * 100 / (steps + 1)}%)` }],
+            { duration: 1500, delay: index * 65, easing: 'cubic-bezier(.35,.12,.25,1)', fill: 'both' }
+        ));
+    }
+    const stopForReducedMotion = event => {
+        if (event.matches) animation.forEach(reel => reel.cancel());
+    };
+    reducedMotionQuery.addEventListener('change', stopForReducedMotion);
+    Promise.allSettled(animation.map(reel => reel.finished)).then(() => {
+        metric.textContent = value;
+        reducedMotionQuery.removeEventListener('change', stopForReducedMotion);
+    });
+}
+
+if ('IntersectionObserver' in window) {
+    const metrics = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.intersectionRatio < 0.65) continue;
+            metrics.unobserve(entry.target);
+            if (!reducedMotionQuery.matches) rollMetric(entry.target);
+        }
+    }, { threshold: 0.65 });
+    document.querySelectorAll('#intro .metric-strip strong').forEach(metric => metrics.observe(metric));
+}
 
 document.querySelectorAll('.tilt-card').forEach(card => {
     card.addEventListener('mousemove', event => {
@@ -137,11 +131,11 @@ document.querySelectorAll('.tilt-card').forEach(card => {
 
 const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
 const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-let sectionOffsets = sections.map(section => section.offsetTop);
+let sectionOffsets = sections.map(section => section.getBoundingClientRect().top + window.scrollY);
 let activeNavId = null;
 
 function refreshSectionOffsets() {
-    sectionOffsets = sections.map(section => section.offsetTop);
+    sectionOffsets = sections.map(section => section.getBoundingClientRect().top + window.scrollY);
     updateActiveNav();
 }
 
@@ -159,7 +153,10 @@ function updateActiveNav() {
     if (activeId === activeNavId) return;
     activeNavId = activeId;
     navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+        const active = link.hash === '#' + activeId;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
     });
 }
 
@@ -341,6 +338,8 @@ document.getElementById('contrastCard').addEventListener('click', () => {
     showToast(document.body.classList.contains('contrast-mode') ? 'High contrast enabled.' : 'Standard contrast restored.');
 });
 
+const additionalProjects = document.getElementById('additionalProjects');
+
 document.querySelectorAll('.project-filter button').forEach(button => {
     button.addEventListener('click', () => {
         const filter = button.dataset.filter;
@@ -358,18 +357,32 @@ document.querySelectorAll('.project-filter button').forEach(button => {
             card.classList.toggle('hidden', shouldHide);
             card.hidden = shouldHide;
         });
+        additionalProjects.hidden = !additionalProjects.querySelector('.project-card:not([hidden])');
+        if (filter !== 'all' && !additionalProjects.hidden) additionalProjects.open = true;
+        refreshSectionOffsets();
     });
 });
 
+function openLinkedCaseStudy() {
+    const detail = document.getElementById(window.location.hash.slice(1));
+    if (!detail?.matches('.case-detail')) return;
+    if (detail.closest('.featured-case').hidden) {
+        document.querySelector('[data-filter="all"]').click();
+    }
+    detail.open = true;
+    detail.scrollIntoView();
+}
+
+window.addEventListener('hashchange', openLinkedCaseStudy);
+openLinkedCaseStudy();
+
 const projectDetails = {
-    'Northstar Banking Lab': 'A React and TypeScript banking dashboard backed by NestJS and MongoDB. The demo includes authenticated accounts, integer-kobo ledger entries, atomic internal transfers, idempotency keys, protected API routes, receipts, and Paystack test checkout and account lookup. Funds and outgoing transfers are simulated; the project does not move live money.',
     'DevBoard': 'A collaborative project and issue board with a React and TypeScript client and an ASP.NET Core API. The repository covers workspaces, issue states, priorities, comments, EF Core persistence, SQLite for local development, a PostgreSQL provider for deployment, API health checks, rate limiting, and integration tests.',
     'Digital Library System': 'A Flask and SQLite book-lending application with member registration, catalogue search, borrowing and returns, overdue tracking, administrator tools, and Paystack test-mode fine payments. The interface uses HTML, CSS, and JavaScript.',
     'ExpressGen': 'A Python command-line generator that validates a declarative JSON schema and produces an Express.js REST API backed by Prisma. It resolves model relations in two passes and emits request validation and independent read/write role checks.',
     'RelayForge': 'A C++20 event-ingestion service that decodes framed events from pooled buffers, routes them by topic, applies bounded duplicate suppression, and appends accepted events to a WAL-like sink. The repository includes deterministic build and test tooling.',
     'Brokerse Finance Interface': 'A responsive finance website with pricing and a Prime wallet demonstration. JavaScript fetches an indicative USD-to-NGN rate and opens Paystack test checkout in naira; the Prime balance remains a local demo rather than a live bank balance.',
     'Educational Coding Platform': 'A prototype for gamified programming lessons using responsive interfaces, FastAPI routes, SQLite3 schema planning, code-feedback workflows, and student progress tracking.',
-    'Healthcare Workflow Automation': 'Production automations for visit confirmation, invoice balance adjustments, and rejected claims. These workflows remove approximately 50, 40, and 10 hours of weekly manual work respectively, using UiPath, Python, JavaScript, and API integrations.',
     'Large-Scale Web Extraction & Code Parsing': 'A Python and JavaScript workflow for ingesting a 25-page web platform, removing layout-heavy markup, and producing standalone files for analysis and reuse.',
     'Automated Electric Groundnut Roaster': 'C++ and microcontroller software for an automated roasting system, connecting sensor input, heating control, and physical operation.',
     'UI Replication & Front-End Systems': 'Responsive Figma-to-code interfaces with working navigation, search, modals, mobile menus, translation controls, and stateful DOM behaviour.'
@@ -379,7 +392,7 @@ document.querySelectorAll('.project-more').forEach(button => {
     button.addEventListener('click', () => {
         const card = button.closest('.project-card');
         const title = card.querySelector('h3').textContent;
-        openModal(title, projectDetails[title] || card.querySelector('p').textContent, button);
+        openModal(title, projectDetails[title] || card.querySelector('p').textContent);
     });
 });
 
@@ -391,7 +404,6 @@ document.querySelectorAll([
     '.theme-toggle-card',
     '.language-trigger',
     '.language-menu button',
-    '.enter-site',
     '.primary-action',
     '.ghost-action',
     '.mobile-menu-button'
@@ -464,118 +476,10 @@ setInterval(updateClocks, 1000);
 
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-        closeModal();
-        sidebar.classList.remove('active');
-        document.body.classList.remove('nav-open');
-    }
-});
-
-
-// Compositor-driven number reels replay on new loads and browser-history returns.
-const metricCounters = [...document.querySelectorAll('.counter')];
-const counterMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const counterStates = new Map();
-
-function prepareCounter(counter) {
-    const target = Number(counter.dataset.target || 0);
-    const prefix = counter.dataset.prefix || '';
-    const suffix = counter.dataset.suffix || '';
-    const finalText = prefix + target.toLocaleString('en-GB') + suffix;
-    counterStates.get(counter)?.animation?.cancel();
-    counter.replaceChildren();
-    counter.setAttribute('aria-label', finalText);
-    const viewport = document.createElement('span');
-    viewport.className = 'counter-window';
-    viewport.setAttribute('aria-hidden', 'true');
-    const reel = document.createElement('span');
-    reel.className = 'counter-reel';
-    for (let value = 0; value <= target; value += 1) {
-        const step = document.createElement('span');
-        step.className = 'counter-step';
-        step.textContent = value.toLocaleString('en-GB');
-        reel.append(step);
-    }
-    viewport.append(reel);
-    const leading = document.createElement('span');
-    leading.textContent = prefix;
-    leading.setAttribute('aria-hidden', 'true');
-    const trailing = document.createElement('span');
-    trailing.textContent = suffix;
-    trailing.setAttribute('aria-hidden', 'true');
-    counter.append(leading, viewport, trailing);
-    // Reserve the final width so surrounding cards do not shift while counting.
-    viewport.style.width = Math.max(...[...reel.children].map(step => step.scrollWidth)) + 'px';
-    const finalTransform = 'translateY(-' + (target * 1.15) + 'em)';
-    reel.style.transform = finalTransform;
-    counterStates.set(counter, { reel, finalTransform, played: false, animation: null });
-}
-
-function animateCounter(counter) {
-    const state = counterStates.get(counter);
-    if (!state || state.played) return;
-    if (document.hidden) return;
-    const welcome = document.getElementById('welcomeScreen');
-    if (welcome) {
-        const style = getComputedStyle(welcome);
-        const rect = welcome.getBoundingClientRect();
-        if (style.display !== 'none' && style.visibility !== 'hidden' &&
-            Number(style.opacity) > 0 && rect.right > 0 && rect.bottom > 0 &&
-            rect.left < window.innerWidth && rect.top < window.innerHeight) return;
-    }
-    state.played = true;
-    if (counterMotionPreference.matches) return;
-    state.animation = state.reel.animate(
-        [{ transform: 'translateY(0)' }, { transform: state.finalTransform }],
-        { duration: 2400, easing: 'cubic-bezier(.2,.65,.3,1)' }
-    );
-}
-
-const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) animateCounter(entry.target);
-        else {
-            const state = counterStates.get(entry.target);
-            if (state) {
-                state.animation?.cancel();
-                state.played = false;
-            }
+        if (sidebar.classList.contains('active')) {
+            setMobileMenu(false);
+            mobileMenuButton.focus();
         }
-    });
-}, { threshold: 0.2 });
-
-function resetMetricCounters() {
-    counterObserver.disconnect();
-    metricCounters.forEach(counter => {
-        prepareCounter(counter);
-        counterObserver.observe(counter);
-        const rect = counter.getBoundingClientRect();
-        if (rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight) {
-            animateCounter(counter);
-        }
-    });
-}
-
-resetMetricCounters();
-// Desktop metrics can intersect behind the welcome overlay. Start after it leaves.
-if (welcomeScreen?.isConnected) {
-    const welcomeExitObserver = new MutationObserver(() => {
-        if (!welcomeScreen.isConnected) {
-            welcomeExitObserver.disconnect();
-            resetMetricCounters();
-        }
-    });
-    welcomeExitObserver.observe(welcomeScreen.parentNode, { childList: true });
-}
-window.addEventListener('load', resetMetricCounters);
-document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) resetMetricCounters();
-});
-window.addEventListener('pageshow', event => {
-    if (event.persisted) resetMetricCounters();
-});
-counterMotionPreference.addEventListener('change', () => {
-    if (counterMotionPreference.matches) {
-        counterStates.forEach(state => state.animation?.cancel());
     }
 });
 
@@ -678,35 +582,6 @@ if (languageTrigger && languageSelector) {
 }
 
 
-// V5 mobile menu accessibility polish.
-if (mobileMenuButton && sidebar) {
-    mobileMenuButton.setAttribute('aria-expanded', sidebar.classList.contains('active') ? 'true' : 'false');
-
-    mobileMenuButton.addEventListener('click', () => {
-        setTimeout(() => {
-            mobileMenuButton.setAttribute('aria-expanded', sidebar.classList.contains('active') ? 'true' : 'false');
-        }, 0);
-    });
-
-    document.querySelectorAll('.side-nav a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenuButton.setAttribute('aria-expanded', 'false');
-        });
-    });
-}
-
-
-
-// V7 fix Applications nav and close menu state.
-document.querySelectorAll('.side-nav a').forEach(link => {
-    link.addEventListener('click', () => {
-        if (mobileMenuButton) {
-            mobileMenuButton.setAttribute('aria-expanded', 'false');
-        }
-    });
-});
-
-
 // Top controls recede while scrolling down and return when scrolling reverses.
 let lastMobileScrollY = window.scrollY;
 function updateMobileControlsOnScroll() {
@@ -754,12 +629,7 @@ function restorePortfolioUiState() {
         icon.style.removeProperty('filter');
     });
 
-    if (sidebar && mobileMenuButton) {
-        mobileMenuButton.setAttribute(
-            'aria-expanded',
-            sidebar.classList.contains('active') ? 'true' : 'false'
-        );
-    }
+    setMobileMenu(sidebar.classList.contains('active'));
 }
 
 window.addEventListener('pageshow', restorePortfolioUiState);
@@ -778,44 +648,54 @@ const spotifyHeading = document.getElementById('spotifyHeading');
 const spotifyArtist = document.getElementById('spotifyArtist');
 const spotifyLink = document.getElementById('spotifyLink');
 const spotifyPulse = document.getElementById('spotifyPulse');
+let spotifyRequestPending = false;
 
 async function loadSpotifyStatus() {
-    if (!spotifyCard) return;
+    if (!spotifyCard || document.hidden || spotifyRequestPending) return;
 
+    spotifyRequestPending = true;
     try {
         const response = await fetch('/api/spotify', {
-            headers: { Accept: 'application/json' }
+            headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(8000)
         });
 
         if (!response.ok) throw new Error('Spotify status is unavailable');
 
         const song = await response.json();
+        if (!song.title) throw new Error('Spotify returned no track');
         spotifyCard.classList.toggle('is-playing', song.isPlaying);
         spotifyPulse.classList.toggle('is-live', song.isPlaying);
-        spotifyStatus.textContent = song.isPlaying ? 'Now playing' : 'Last played';
-        spotifyHeading.textContent = song.title;
-        spotifyArtist.textContent = song.artist;
+        const status = song.isPlaying ? 'Now playing' : 'Last played';
+        if (spotifyStatus.textContent !== status) spotifyStatus.textContent = status;
+        if (spotifyHeading.textContent !== song.title) spotifyHeading.textContent = song.title;
+        if (spotifyArtist.textContent !== song.artist) spotifyArtist.textContent = song.artist;
 
+        spotifyArtwork.hidden = !song.albumArt;
+        spotifyArtworkPlaceholder.hidden = Boolean(song.albumArt);
         if (song.albumArt) {
-            spotifyArtwork.src = song.albumArt;
+            if (spotifyArtwork.getAttribute('src') !== song.albumArt) spotifyArtwork.src = song.albumArt;
             spotifyArtwork.alt = `${song.title} album artwork`;
-            spotifyArtwork.hidden = false;
-            spotifyArtworkPlaceholder.hidden = true;
+        } else {
+            spotifyArtwork.removeAttribute('src');
         }
 
-        if (song.spotifyUrl) {
-            spotifyLink.href = song.spotifyUrl;
-            spotifyLink.hidden = false;
-        }
-    } catch (error) {
-        spotifyCard.classList.add('is-unavailable');
-        spotifyStatus.textContent = 'Spotify';
-        spotifyHeading.textContent = 'Listening status unavailable';
-        spotifyArtist.textContent = 'The music feed will return shortly.';
+        spotifyLink.hidden = !song.spotifyUrl;
+        if (song.spotifyUrl) spotifyLink.href = song.spotifyUrl;
+        else spotifyLink.removeAttribute('href');
+        spotifyCard.hidden = false;
+    } catch {
+        spotifyCard.hidden = true;
+    } finally {
+        spotifyRequestPending = false;
     }
 }
 
-window.addEventListener('load', loadSpotifyStatus);
+if (spotifyCard) {
+    loadSpotifyStatus();
+    window.setInterval(loadSpotifyStatus, 30_000);
+    document.addEventListener('visibilitychange', loadSpotifyStatus);
+}
 
 // WakaTime activity card. The OAuth token is used only by the serverless route.
 const wakatimeStatus = document.getElementById('wakatimeStatus');
@@ -842,16 +722,17 @@ async function loadWakatimeStatus() {
         setWakatimeHeading(activity.project
             ? `Working on ${activity.project}`
             : 'See what I am working on');
-        wakatimeDetail.textContent = [activity.language, activity.category].filter(Boolean).join(' · ') || 'Recent development activity';
+        wakatimeDetail.textContent = [activity.language, activity.category].filter(Boolean).join(' · ') ||
+            (activity.project ? 'Recent development activity' : 'No coding activity recorded today.');
         if (activity.profileUrl) wakatimeLink.href = activity.profileUrl;
     } catch (error) {
-        wakatimeStatus.textContent = 'Development status';
+        wakatimeStatus.textContent = 'Activity unavailable';
         setWakatimeHeading('See what I am working on');
-        wakatimeDetail.textContent = 'WakaTime connection is waiting to be configured.';
+        wakatimeDetail.textContent = 'Live coding activity is temporarily unavailable.';
     }
 }
 
-window.addEventListener('load', loadWakatimeStatus);
+loadWakatimeStatus();
 window.setInterval(() => {
     if (!document.hidden) loadWakatimeStatus();
 }, 60_000);

@@ -27,7 +27,14 @@
         { name: 'Express.js', image: 'images/skills/icons8-express-js-100.png' },
         { name: 'Flask', image: 'images/skills/icons8-flask-100.png' },
         { name: 'Next.js', image: 'images/skills/icons8-next.js-100.png' },
-        { name: 'UE5', image: 'images/ue5.svg' }
+        { name: 'AI Agents', image: 'images/skills/newly added/ai agent.png' },
+        { name: 'Voice Agents', image: 'images/skills/newly added/voice agent.png' },
+        { name: 'Paystack Test', image: 'images/skills/newly added/paystack test.png' },
+        { name: 'Ledger Design', image: 'images/skills/newly added/ledger design.png' },
+        { name: 'PostgreSQL', image: 'images/skills/postgresql.svg' },
+        { name: 'CI/CD', image: 'images/skills/newly added/ci cd.png' },
+        { name: 'UAT', image: 'images/skills/newly added/UAT.png' },
+        { name: 'Orchestrator', image: 'images/skills/newly added/orchestrator.png' }
     ];
 
     const points = skills.map((skill, index) => {

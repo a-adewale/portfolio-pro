@@ -63,12 +63,16 @@ export default async function handler(request, response) {
     try {
         const accessToken = await getAccessToken();
         const currentResponse = await spotifyGet(CURRENTLY_PLAYING_URL, accessToken);
+        let pausedTrack;
 
         if (currentResponse.status === 200) {
             const current = await currentResponse.json();
             if (current.item && current.currently_playing_type === 'track') {
-                response.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=30');
-                return sendJson(response, 200, normalizeTrack(current.item, Boolean(current.is_playing)));
+                if (current.is_playing) {
+                    response.setHeader('Cache-Control', 'public, s-maxage=15');
+                    return sendJson(response, 200, normalizeTrack(current.item, true));
+                }
+                pausedTrack = current.item;
             }
         } else if (currentResponse.status !== 204) {
             throw new Error(`Spotify playback request failed (${currentResponse.status})`);
@@ -81,12 +85,13 @@ export default async function handler(request, response) {
 
         const recent = await recentResponse.json();
         const latest = recent.items?.[0];
-        if (!latest?.track) {
+        const lastTrack = latest?.track || pausedTrack;
+        if (!lastTrack) {
             return sendJson(response, 404, { error: 'No listening history found' });
         }
 
-        response.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60');
-        return sendJson(response, 200, normalizeTrack(latest.track, false, latest.played_at));
+        response.setHeader('Cache-Control', 'public, s-maxage=15');
+        return sendJson(response, 200, normalizeTrack(lastTrack, false, latest?.played_at));
     } catch (error) {
         console.error('Spotify endpoint error:', error.message);
         response.setHeader('Cache-Control', 'no-store');

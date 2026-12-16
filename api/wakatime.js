@@ -1,4 +1,5 @@
 const HEARTBEATS_URL = 'https://api.wakatime.com/api/v1/users/current/heartbeats';
+const PUBLIC_STATUS_URL = 'https://adewaleadeogun.is-a.dev/api/wakatime';
 
 function sendJson(response, status, body) {
     response.status(status).json(body);
@@ -32,6 +33,19 @@ export default async function handler(request, response) {
     const accessToken = process.env.WAKATIME_ACCESS_TOKEN;
     if (!accessToken) {
         response.setHeader('Cache-Control', 'no-store');
+        if (process.env.VERCEL_ENV === 'preview') {
+            try {
+                const publicStatus = await fetch(PUBLIC_STATUS_URL, {
+                    signal: AbortSignal.timeout(5000),
+                    redirect: 'error',
+                    headers: { Accept: 'application/json' }
+                });
+                if (publicStatus.ok) return sendJson(response, 200, await publicStatus.json());
+            } catch (error) {
+                console.error('Preview WakaTime request failed:', error.message);
+            }
+            return sendJson(response, 503, { error: 'WakaTime activity is temporarily unavailable' });
+        }
         return sendJson(response, 503, { error: 'WakaTime is not configured' });
     }
 
